@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added editable PowerPoint export from the v2 geometry cache, with native paths, connectors, and live text.
+- Added PowerPoint workflow instructions and font measurement support.
+
 ## 2.0.0
 
 - Changed the default Illustrator path from whole-SVG placement to native atom playback.

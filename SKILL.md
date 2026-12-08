@@ -1,11 +1,13 @@
 ---
 name: scientific-illustrator
-description: Reconstruct, draw, edit, and quality-check scientific figures as editable native vector objects in the user's already-open Adobe Illustrator document on Windows. Use for paper-figure redraws, mechanism diagrams, workflows, graphical abstracts, review figures, reference-image recreation, or continued Illustrator drawing when the model should semantically rebuild the figure, preserve live text, parse one Master SVG into an immutable geometry cache, play native PathItem/text atoms in paint order through one persistent Illustrator session, resume safely after interruption, inspect previews, and export new AI/PDF deliverables without third-party vectorization APIs.
+description: Draw, redraw, edit, and verify scientific figures with editable vector paths and live text. Use for paper figures, mechanism diagrams, algorithm workflows, graphical abstracts, or reference-image reconstruction in Adobe Illustrator or editable PowerPoint, including 科研绘图, 矢量重绘, and 可编辑 PPT. Build a Master SVG, validate the text and geometry, and export to the requested format.
 ---
 
 # Scientific Illustrator v2
 
-Use this default local workflow:
+Choose the output workflow from the user’s request. For native PowerPoint (.pptx), follow [PowerPoint export](references/powerpoint.md). For an Illustrator document or editable .ai output, follow the Illustrator workflow below. For SVG-only work, use the common authoring and SVG QA steps and deliver the Master SVG. Apply the PowerPoint and Illustrator runtime requirements only to their respective exports.
+
+Use this local Illustrator workflow:
 
 `reference/current AI -> isolated job -> text manifest -> AI-authored Master SVG -> playback-safe QA -> one-time geometry cache -> persistent native Illustrator playback -> preview -> correction/reset/replay -> AI/PDF finalization -> output QA`
 
@@ -13,7 +15,7 @@ Do not use a third-party vectorization API. Do not make scripts call ChatGPT or 
 
 Read `references/workflow.md`, `references/ai-vectorization.md`, `references/native-playback.md`, `references/text-manifest.md`, and `references/illustrator-rules.md` before a non-trivial redraw. Read `references/visual-qa.md` before judging a preview.
 
-## Runtime contract
+## Illustrator runtime contract
 
 - Target Windows 10/11 x64, PowerShell 5.1+, Python 3.11-3.14, and Adobe Illustrator 2026 (30.x preferred).
 - Require Illustrator and the intended target document to already be open. Never launch, restart, close, focus, move, resize, maximize, or minimize Illustrator.
@@ -173,7 +175,7 @@ python scripts\output_qa.py `
   --png <job>\previews\preview_final.png
 ```
 
-## Completion gate
+## Illustrator completion gate
 
 Report completion only when all applicable conditions hold:
 

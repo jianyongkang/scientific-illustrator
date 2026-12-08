@@ -1,6 +1,6 @@
 # scientific-illustrator v2.0
 
-面向 **Windows + Adobe Illustrator + ChatGPT/Codex** 的纯本地科研矢量重绘 Skill。
+面向 ChatGPT/Codex 的本地科研矢量重绘技能，支持 Windows 上的 Adobe Illustrator 和可编辑 PowerPoint 导出。
 
 v2 的核心不再是“把整张 SVG 一次导入 Illustrator”，而是：
 
@@ -19,7 +19,7 @@ v2 的核心不再是“把整张 SVG 一次导入 Illustrator”，而是：
 - **Master 改动自动失效**：Master SVG SHA 改变后旧 cache 会被判定 stale，必须重建并安全重置 Skill 自己的 `SI_` 图层。
 - **无网络依赖**：不需要 API Key，不上传参考图。
 
-## 推荐流程
+## Adobe Illustrator 工作流
 
 ```powershell
 python scripts\prepare_job.py .\work
@@ -36,6 +36,16 @@ powershell -ExecutionPolicy Bypass -File scripts\run_playback.ps1 -CacheDir .\wo
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\run_playback.ps1 -CacheDir .\work\si_job_0001\cache -LayerName SI_redraw -FitMode contain -ResetGeneratedLayer
 ```
+
+## 导出可编辑 PowerPoint
+
+安装 `python-pptx` 和 `Pillow`。完成 Master SVG 的结构检查、文字清单校验和缓存检查后，用同一份缓存生成单页 PPTX。
+
+```text
+python scripts/render_pptx.py work/si_job_0001/master.svg work/si_job_0001/cache work/si_job_0001/output/figure.pptx
+```
+
+路径、连接线和文字可在 PowerPoint 中分别编辑。生成 PPTX 时无需启动 PowerPoint 或 Illustrator。完整命令和字体说明见 [PowerPoint 导出](references/powerpoint.md)。
 
 ## 查看断点状态
 
